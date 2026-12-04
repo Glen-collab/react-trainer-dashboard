@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { saveDraft } from '../../utils/saveDraft';
 
 // Coach-facing AI summary card. Two modes:
 //   - Weekly: friendly + motivational, client-tone, ~4-6 sentences
@@ -335,7 +336,14 @@ export default function AISummary({ client, details }) {
 
   const voiceName = coachConfig?.coach_voice_name || 'Coach Glen';
 
+  const [draftMsg, setDraftMsg] = useState('');
+  async function keepDraft(p, text) {
+    const ok = await saveDraft(client?.user_email, p, text);
+    setDraftMsg(ok ? "Draft saved to the journal. The client can't see it until you send it." : 'This draft is not saved. Send it or copy it before you leave.');
+  }
+
   async function generate(p) {
+    setDraftMsg('');
     setPeriod(p);
     setBusy(true);
     setError(null);
@@ -362,6 +370,7 @@ export default function AISummary({ client, details }) {
       }
       const json = await res.json();
       setSummary(json.response || '(no response)');
+      if (json.response) keepDraft(p, json.response);
     } catch (e) {
       setError(e.message || 'Could not generate summary.');
     } finally {
@@ -483,6 +492,7 @@ export default function AISummary({ client, details }) {
       }
       const json = await res.json();
       setSummary(json.response || summary);
+      if (json.response) keepDraft(period, json.response);
       setCoachNotes('');   // clear the input — observations are now baked in
     } catch (e) {
       setError(e.message || 'Could not expand the summary.');
@@ -536,10 +546,12 @@ export default function AISummary({ client, details }) {
           <textarea
             value={busy ? 'Coach Glen is writing…' : summary}
             onChange={(e) => setSummary(e.target.value)}
+            onBlur={() => { if (!busy && period && summary) keepDraft(period, summary); }}
             disabled={busy}
             rows={10}
             className="w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white text-sm text-gray-800 leading-relaxed font-sans resize-y focus:outline-none focus:ring-2 focus:ring-amber-400"
           />
+          {draftMsg && <p className="text-xs text-gray-600 mt-1">{draftMsg}</p>}
           {!busy && summary && (
             <div className="flex flex-wrap gap-2 mt-3">
               <button

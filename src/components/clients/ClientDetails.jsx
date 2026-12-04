@@ -118,6 +118,15 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
             <p className="text-xs text-gray-400 mt-0.5">
               Week {client?.current_week} &middot; {daysPerWeek} days/week
             </p>
+            {client?.user_email && (
+              <a
+                href={`https://app.bestrongagain.com/journal?client=${encodeURIComponent(client.user_email)}`}
+                target="_blank" rel="noreferrer"
+                className="inline-block mt-2 px-4 py-2 rounded-lg border border-purple-600 text-purple-700 text-sm font-semibold hover:bg-purple-50"
+              >
+                Training journal
+              </a>
+            )}
           </div>
           {client?.access_code && (
             <button

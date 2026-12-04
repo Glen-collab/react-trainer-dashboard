@@ -1,3 +1,4 @@
+import { saveDraft } from '../../utils/saveDraft';
 import { useState } from 'react';
 import { buildSummaryData, buildPrompt, CHAT_API_BASE, PLATFORM_API_BASE } from './AISummary';
 
@@ -49,6 +50,7 @@ export default function BulkWeeklySummary({ clients, fetchClientDetails, voiceNa
       setRows((rs) => rs.map((r) => (r.client === client ? { ...r, status: 'generating' } : r)));
       try {
         const draft = await generateOne(client);
+        saveDraft(client.user_email, 'weekly', draft); // best effort; still on screen to review
         setRows((rs) => rs.map((r) => (r.client === client ? { ...r, status: 'ready', draft } : r)));
       } catch (e) {
         setRows((rs) => rs.map((r) => (r.client === client ? { ...r, status: 'error', include: false, error: e.message || 'failed' } : r)));
