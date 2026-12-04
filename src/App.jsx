@@ -89,7 +89,7 @@ function DashboardApp({ authUser, onLogout }) {
       try {
         const res = await fetch(`https://app.bestrongagain.com/api/workout/list-programs.php`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authUser.token}` },
           body: JSON.stringify({ email: authUser.email }),
         });
         const data = await res.json();
@@ -98,7 +98,7 @@ function DashboardApp({ authUser, onLogout }) {
         }
       } catch {}
     })();
-  }, [authUser?.email]);
+  }, [authUser?.email, authUser?.token]);
 
   const handleSendCode = useCallback((client) => {
     setSendCodeModal({ client, selectedCode: client.access_code || '' });

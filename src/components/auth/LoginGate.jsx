@@ -3,6 +3,15 @@ import { useState, useEffect } from 'react';
 const AUTH_API = 'https://app.bestrongagain.com/api/auth';
 const STORAGE_KEY = 'bsa_dashboard_auth';
 
+// The server refuses expired logins and coach logins issued before 2026-12-04
+// (no iat). Drop them here so the sign-in screen shows instead of an empty list.
+function isUsable(token) {
+  try {
+    const p = JSON.parse(atob(token.split('.')[1]));
+    return !!p.iat && p.exp * 1000 > Date.now();
+  } catch { return false; }
+}
+
 export function useAuth() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -25,7 +34,11 @@ export function useAuth() {
         }
       }
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setUser(JSON.parse(saved));
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (isUsable(parsed?.token)) setUser(parsed);
+        else localStorage.removeItem(STORAGE_KEY);
+      }
     } catch {}
     setLoading(false);
   }, []);

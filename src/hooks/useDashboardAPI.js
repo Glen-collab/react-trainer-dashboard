@@ -20,13 +20,16 @@ export default function useDashboardAPI(authUser) {
   const externalApi = useCallback(async (endpoint, payload) => {
     const res = await fetch(`${getApiBase()}/${endpoint}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(authUser?.token ? { Authorization: `Bearer ${authUser.token}` } : {}),
+      },
       body: JSON.stringify(payload),
     });
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'API request failed');
     return json.data || json;
-  }, []);
+  }, [authUser?.token]);
 
   const fetchClients = useCallback(async () => {
     setLoading(true);
