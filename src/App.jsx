@@ -33,7 +33,7 @@ function CoachWalkthrough({ onDismiss, isAdmin }) {
     { icon: '\u2709', title: 'Send Codes', text: "Hit the envelope icon next to any client to email them their access code and a direct link to the app. One tap and they're training." },
     { icon: '\uD83D\uDD0D', title: 'View Details', text: "Click any client to see their workout logs, volume stats, and progress. This is how you stay on top of their training." },
     { icon: '\u270F\uFE0F', title: 'Override Programs', text: "Need to change something for one client? Click 'Edit Program' — your changes only affect that person, not the base program." },
-    { icon: '\uD83D\uDCB0', title: 'Your Earnings', text: "You keep 80% of every client subscription. Log into app.bestrongagain.com to see your earnings, referral link, and recruited coaches." },
+    // "Your Earnings" (80% of every subscription) removed 2026-12-09: the website hides coach earnings (SHOW_COACH_NETWORK=false).
   ];
   const current = steps[step];
   const isLast = step === steps.length - 1;
