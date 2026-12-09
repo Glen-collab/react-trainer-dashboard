@@ -57,7 +57,7 @@ export default function RecentWorkouts({ workouts = [] }) {
               >
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-gray-800 text-sm">Week {wk}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-medium">
+                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-medium">
                     {weekWorkouts.length}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ function WorkoutCard({ workout }) {
     <div className="border border-gray-100 rounded-lg p-3 sm:p-4 bg-white">
       {/* Day header */}
       <div className="flex items-center gap-2 mb-3">
-        <span className="px-2 py-0.5 rounded bg-purple-600 text-white text-xs font-bold">
+        <span className="px-2 py-0.5 rounded bg-blue-600 text-white text-xs font-bold">
           Day {day_number}
         </span>
         <span className="text-xs text-gray-500">{formatDate(workout_date)}</span>

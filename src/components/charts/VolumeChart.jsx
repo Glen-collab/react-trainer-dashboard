@@ -15,7 +15,7 @@ import {
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
 const METRICS = [
-  { key: 'tonnage', label: 'Tonnage (lbs)', color: '#667eea', suffix: ' lbs' },
+  { key: 'tonnage', label: 'Tonnage (lbs)', color: '#1d6fe8', suffix: ' lbs' },
   { key: 'est_calories', label: 'Calories', color: '#ef4444', suffix: ' cal' },
   { key: 'core_crunches', label: 'Core (reps)', color: '#10b981', suffix: ' reps' },
   { key: 'cardio_minutes', label: 'Time (min)', color: '#f59e0b', suffix: ' min' },

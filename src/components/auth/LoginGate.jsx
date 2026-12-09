@@ -87,7 +87,7 @@ export default function LoginGate({ user, onLogin }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#667eea] to-[#764ba2] flex items-center justify-center p-5">
+    <div className="min-h-screen bg-gradient-to-br from-[#1d6fe8] to-[#0b3d91] flex items-center justify-center p-5">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
         <div className="text-center mb-6">
           <div className="text-4xl mb-3">&#128202;</div>
@@ -107,7 +107,7 @@ export default function LoginGate({ user, onLogin }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#667eea] transition mb-4"
+            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#1d6fe8] transition mb-4"
             placeholder="your@email.com"
             required
           />
@@ -117,7 +117,7 @@ export default function LoginGate({ user, onLogin }) {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#667eea] transition mb-6"
+            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-[#1d6fe8] transition mb-6"
             placeholder="Your password"
             required
           />
@@ -125,7 +125,7 @@ export default function LoginGate({ user, onLogin }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white font-semibold rounded-xl text-base cursor-pointer disabled:opacity-50"
+            className="w-full py-3 bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white font-semibold rounded-xl text-base cursor-pointer disabled:opacity-50"
           >
             {submitting ? 'Logging in...' : 'Log In'}
           </button>

@@ -9,6 +9,7 @@ import BulkWeeklySummary from './components/clients/BulkWeeklySummary';
 import DeleteModal from './components/modals/DeleteModal';
 import LoginGate, { useAuth } from './components/auth/LoginGate';
 import { triageBucket } from './utils/progress';
+import BsaStrip from './components/BsaStrip';
 
 export default function App() {
   const { user: authUser, loading: authLoading, login, logout } = useAuth();
@@ -45,7 +46,7 @@ function CoachWalkthrough({ onDismiss, isAdmin }) {
         <p className="text-sm text-gray-600 leading-relaxed mb-6">{current.text}</p>
         <div className="flex justify-center gap-1.5 mb-5">
           {steps.map((_, i) => (
-            <div key={i} className={`w-2 h-2 rounded-full ${i === step ? 'bg-purple-600' : 'bg-gray-200'}`} />
+            <div key={i} className={`w-2 h-2 rounded-full ${i === step ? 'bg-blue-600' : 'bg-gray-200'}`} />
           ))}
         </div>
         <div className="flex gap-3 justify-center">
@@ -54,7 +55,7 @@ function CoachWalkthrough({ onDismiss, isAdmin }) {
           )}
           <button
             onClick={() => isLast ? onDismiss() : setStep(step + 1)}
-            className={`px-8 py-2.5 rounded-xl text-white font-semibold text-sm ${isLast ? 'bg-green-600' : 'bg-gradient-to-r from-purple-500 to-indigo-600'}`}
+            className={`px-8 py-2.5 rounded-xl text-white font-semibold text-sm ${isLast ? 'bg-green-600' : 'bg-gradient-to-r from-blue-500 to-blue-600'}`}
           >{isLast ? "Let's Go!" : 'Next'}</button>
         </div>
         {!isLast && (
@@ -471,9 +472,10 @@ function DashboardApp({ authUser, onLogout }) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <BsaStrip />
       {showWalkthrough && <CoachWalkthrough onDismiss={dismissWalkthrough} isAdmin={authUser.role === 'admin'} />}
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-4 py-6 sm:py-8 shadow-lg">
+      <header className="bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white px-4 py-6 sm:py-8 shadow-lg">
         <div className="max-w-7xl mx-auto flex justify-between items-start">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold">
@@ -484,15 +486,7 @@ function DashboardApp({ authUser, onLogout }) {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {/* Same-tab return to the coach platform so you can get back to
-                the app without hunting for a browser tab. */}
-            <a
-              href="https://app.bestrongagain.com/dashboard"
-              className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm font-semibold transition no-underline"
-              title="Back to app.bestrongagain.com"
-            >
-              ← My App
-            </a>
+            {/* The way back to the dashboard is the strip at the top (2026-12-09). */}
             <button
               onClick={onLogout}
               className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm font-semibold transition"
@@ -522,7 +516,7 @@ function DashboardApp({ authUser, onLogout }) {
                   onClick={() => { setTierSegment(seg.key); setTriageFilter('all'); }}
                   className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
                     active
-                      ? 'bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow'
+                      ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow'
                       : 'text-gray-500 hover:bg-gray-100'
                   }`}
                 >
@@ -564,7 +558,7 @@ function DashboardApp({ authUser, onLogout }) {
           <div className="flex justify-end -mt-2">
             <button
               onClick={() => setBulkSummaryOpen(true)}
-              className="px-4 py-2 rounded-lg bg-white shadow-sm text-sm font-semibold text-indigo-600 hover:bg-indigo-50 border border-indigo-100"
+              className="px-4 py-2 rounded-lg bg-white shadow-sm text-sm font-semibold text-blue-600 hover:bg-blue-50 border border-blue-100"
             >
               📝 Weekly summaries → all ({filteredClients.length})
             </button>
@@ -615,7 +609,7 @@ function DashboardApp({ authUser, onLogout }) {
       {sendCodeModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4" onClick={() => setSendCodeModal(null)}>
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="bg-gradient-to-r from-purple-500 to-indigo-600 px-6 py-4">
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4">
               <h3 className="text-white text-lg font-bold m-0">Send Program Code</h3>
               <p className="text-white/70 text-sm mt-1 m-0">To: {sendCodeModal.client.user_name || sendCodeModal.client.name} ({sendCodeModal.client.user_email})</p>
             </div>
@@ -631,7 +625,7 @@ function DashboardApp({ authUser, onLogout }) {
                       onClick={() => setSendCodeModal(prev => ({ ...prev, selectedCode: p.accessCode }))}
                       className={`w-full text-left px-4 py-3 border-b border-gray-100 transition-colors ${
                         sendCodeModal.selectedCode === p.accessCode
-                          ? 'bg-purple-50 border-l-4 border-l-purple-500'
+                          ? 'bg-blue-50 border-l-4 border-l-purple-500'
                           : 'hover:bg-gray-50 border-l-4 border-l-transparent'
                       }`}
                     >
@@ -641,7 +635,7 @@ function DashboardApp({ authUser, onLogout }) {
                           <div className="text-xs text-gray-500 mt-0.5">{p.daysPerWeek} days/wk &middot; {p.totalWeeks} weeks</div>
                         </div>
                         <div className="text-right">
-                          <div className="font-mono font-bold text-purple-600 text-base">{p.accessCode}</div>
+                          <div className="font-mono font-bold text-blue-600 text-base">{p.accessCode}</div>
                         </div>
                       </div>
                     </button>
@@ -653,7 +647,7 @@ function DashboardApp({ authUser, onLogout }) {
                 <button
                   onClick={() => handleSendCodeConfirm(sendCodeModal.selectedCode)}
                   disabled={!sendCodeModal.selectedCode || sendCodeLoading}
-                  className="flex-1 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold rounded-xl disabled:opacity-50"
+                  className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-xl disabled:opacity-50"
                 >
                   {sendCodeLoading ? 'Sending...' : `Send Code ${sendCodeModal.selectedCode || ''}`}
                 </button>

@@ -28,7 +28,7 @@ export default function CustomWorkoutEditor({
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-gray-900">Custom Workout Editor</h2>
         {client?.access_code && (
-          <span className="font-mono text-sm bg-purple-100 text-purple-700 px-3 py-1 rounded-full">
+          <span className="font-mono text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
             {client.access_code}
           </span>
         )}
@@ -41,7 +41,7 @@ export default function CustomWorkoutEditor({
           <select
             value={selectedWeek}
             onChange={(e) => setSelectedWeek(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="">Select week…</option>
             {Array.from({ length: totalWeeks }, (_, i) => (
@@ -57,7 +57,7 @@ export default function CustomWorkoutEditor({
           <select
             value={selectedDay}
             onChange={(e) => setSelectedDay(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="">Select day…</option>
             {Array.from({ length: daysPerWeek }, (_, i) => (
@@ -72,7 +72,7 @@ export default function CustomWorkoutEditor({
           <button
             onClick={handleLoadWorkout}
             disabled={!selectedWeek || !selectedDay}
-            className="w-full sm:w-auto px-5 py-2 rounded-lg bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto px-5 py-2 rounded-lg bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Load Workout
           </button>

@@ -40,7 +40,7 @@ export default function ClientTable({
             <div key={key} className="flex flex-col gap-3">
               <div
                 className={`rounded-xl shadow-sm border p-4 flex flex-col gap-2 ${
-                  expanded ? 'bg-purple-50 border-purple-200' : 'bg-white border-gray-200'
+                  expanded ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -64,7 +64,7 @@ export default function ClientTable({
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-medium">
+                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-medium">
                     Week {client.current_week}, Day {client.current_day}
                   </span>
                   <LastSeenBadge date={client.last_logged_date || client.last_workout || client.lastWorkout} />
@@ -83,8 +83,8 @@ export default function ClientTable({
                     onClick={() => onViewDetails(client)}
                     className={`flex-1 py-2 rounded-lg border-2 font-medium text-sm transition-colors ${
                       expanded
-                        ? 'border-purple-600 bg-purple-600 text-white'
-                        : 'border-purple-500 text-purple-600 hover:bg-purple-50'
+                        ? 'border-blue-600 bg-blue-600 text-white'
+                        : 'border-blue-500 text-blue-600 hover:bg-blue-50'
                     }`}
                   >
                     {expanded ? 'Hide Details' : 'View Details'}
@@ -159,7 +159,7 @@ export default function ClientTable({
                 <Fragment key={key}>
                   <tr
                     className={`border-b border-gray-100 ${
-                      expanded ? 'bg-purple-50' : 'bg-white hover:bg-gray-50'
+                      expanded ? 'bg-blue-50' : 'bg-white hover:bg-gray-50'
                     }`}
                   >
                     <td className="p-3">
@@ -181,7 +181,7 @@ export default function ClientTable({
                       {client.program_nickname || client.program_name}
                     </td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-medium">
+                      <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-medium">
                         W{client.current_week} D{client.current_day}
                       </span>
                     </td>
@@ -206,8 +206,8 @@ export default function ClientTable({
                           onClick={() => onViewDetails(client)}
                           className={`px-3 py-1.5 rounded-lg border-2 text-xs font-medium transition-colors ${
                             expanded
-                              ? 'border-purple-600 bg-purple-600 text-white'
-                              : 'border-purple-500 text-purple-600 hover:bg-purple-50'
+                              ? 'border-blue-600 bg-blue-600 text-white'
+                              : 'border-blue-500 text-blue-600 hover:bg-blue-50'
                           }`}
                         >
                           {expanded ? 'Hide' : 'View Details'}
@@ -276,7 +276,7 @@ function PlanBadge({ client }) {
   const tones = {
     tracker: 'bg-sky-100 text-sky-700 border-sky-300',
     basic:   'bg-gray-100 text-gray-700 border-gray-300',
-    coached: 'bg-purple-100 text-purple-700 border-purple-300',
+    coached: 'bg-blue-100 text-blue-700 border-blue-300',
     elite:   'bg-amber-100 text-amber-800 border-amber-300',
   };
   const tone = tones[client.plan_tier] || tones.basic;

@@ -108,7 +108,7 @@ export default function BulkWeeklySummary({ clients, fetchClientDetails, voiceNa
                 Drafts a warm, finish-the-week weekly check-in for each client. Nothing is sent until you review and post.
               </p>
               <button onClick={runGenerate} disabled={!eligible.length}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold disabled:opacity-50">
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold disabled:opacity-50">
                 Generate {eligible.length} draft{eligible.length === 1 ? '' : 's'}
               </button>
               {!eligible.length && <p className="text-xs text-gray-400 mt-3">No clients with a program + email in the current view.</p>}
@@ -119,7 +119,7 @@ export default function BulkWeeklySummary({ clients, fetchClientDetails, voiceNa
             <div className="py-6">
               <div className="text-sm text-gray-600 mb-2 text-center">Generating {progress} / {eligible.length}…</div>
               <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div className="h-full bg-indigo-500 transition-all" style={{ width: `${(progress / eligible.length) * 100}%` }} />
+                <div className="h-full bg-blue-500 transition-all" style={{ width: `${(progress / eligible.length) * 100}%` }} />
               </div>
             </div>
           )}

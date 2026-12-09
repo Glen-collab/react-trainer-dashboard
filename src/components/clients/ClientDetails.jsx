@@ -55,7 +55,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
           &times;
         </button>
         <div className="flex flex-col items-center justify-center py-16 gap-3">
-          <div className="w-10 h-10 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-blue-200 border-t-purple-600 rounded-full animate-spin" />
           <p className="text-gray-500 text-sm">Loading client details...</p>
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
               <a
                 href={`https://app.bestrongagain.com/journal?client=${encodeURIComponent(client.user_email)}`}
                 target="_blank" rel="noreferrer"
-                className="inline-block mt-2 px-4 py-2 rounded-lg border border-purple-600 text-purple-700 text-sm font-semibold hover:bg-purple-50"
+                className="inline-block mt-2 px-4 py-2 rounded-lg border border-blue-600 text-blue-700 text-sm font-semibold hover:bg-blue-50"
               >
                 Training journal
               </a>
@@ -138,7 +138,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                 const url = `${base}/?accessCode=${encodeURIComponent(client.access_code)}&email=${encodeURIComponent(client.user_email)}&mode=override`;
                 window.open(url, '_blank');
               }}
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap flex-shrink-0"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap flex-shrink-0"
             >
               Edit Program
             </button>
@@ -149,9 +149,9 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
       {/* Grid layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         {/* THIS WEEK — leading metric, program-week aligned */}
-        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-5 border border-purple-100">
+        <div className="bg-gradient-to-br from-blue-50 to-blue-50 rounded-xl p-5 border border-blue-100">
           <div className="flex items-center justify-between mb-1">
-            <h3 className="text-xs font-semibold text-purple-700 uppercase tracking-wide">This Week</h3>
+            <h3 className="text-xs font-semibold text-blue-700 uppercase tracking-wide">This Week</h3>
             <span className="text-[10px] text-gray-400">Week {client?.current_week ?? '?'}</span>
           </div>
           <p className="text-3xl font-bold text-gray-900">
@@ -163,7 +163,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
             {Array.from({ length: daysPerWeek }).map((_, i) => (
               <span
                 key={i}
-                className={`flex-1 h-2 rounded-full ${i < sessionsThisWeek ? 'bg-purple-500' : 'bg-gray-200'}`}
+                className={`flex-1 h-2 rounded-full ${i < sessionsThisWeek ? 'bg-blue-500' : 'bg-gray-200'}`}
               />
             ))}
           </div>
@@ -219,12 +219,12 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
             user has been on multiple programs; otherwise the per-program
             "Lifetime" card already covers it. */}
         {lifetime?.program_count > 1 && (
-          <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl p-4 border border-indigo-200 lg:col-span-2">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-50 rounded-xl p-4 border border-blue-200 lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">
                 Across all programs
               </span>
-              <span className="text-xs text-indigo-600 font-semibold">
+              <span className="text-xs text-blue-600 font-semibold">
                 {lifetime.program_count} programs · {lifetime.sessions.toLocaleString()} workouts
               </span>
             </div>
@@ -232,29 +232,29 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
               {lifetime.tonnage > 0 && (
                 <span className="text-sm">
                   <span className="text-base">🏋️</span>{' '}
-                  <strong className="text-indigo-900">{lifetime.tonnage.toLocaleString()}</strong>
-                  <span className="text-indigo-600 text-xs"> lbs total</span>
+                  <strong className="text-blue-900">{lifetime.tonnage.toLocaleString()}</strong>
+                  <span className="text-blue-600 text-xs"> lbs total</span>
                 </span>
               )}
               {lifetime.calories > 0 && (
                 <span className="text-sm">
                   <span className="text-base">🔥</span>{' '}
-                  <strong className="text-indigo-900">{lifetime.calories.toLocaleString()}</strong>
-                  <span className="text-indigo-600 text-xs"> cal</span>
+                  <strong className="text-blue-900">{lifetime.calories.toLocaleString()}</strong>
+                  <span className="text-blue-600 text-xs"> cal</span>
                 </span>
               )}
               {lifetime.cardio_min > 0 && (
                 <span className="text-sm">
                   <span className="text-base">⏱️</span>{' '}
-                  <strong className="text-indigo-900">{lifetime.cardio_min.toLocaleString()}</strong>
-                  <span className="text-indigo-600 text-xs"> min cardio</span>
+                  <strong className="text-blue-900">{lifetime.cardio_min.toLocaleString()}</strong>
+                  <span className="text-blue-600 text-xs"> min cardio</span>
                 </span>
               )}
               {lifetime.core_reps > 0 && (
                 <span className="text-sm">
                   <span className="text-base">💪</span>{' '}
-                  <strong className="text-indigo-900">{lifetime.core_reps.toLocaleString()}</strong>
-                  <span className="text-indigo-600 text-xs"> core reps</span>
+                  <strong className="text-blue-900">{lifetime.core_reps.toLocaleString()}</strong>
+                  <span className="text-blue-600 text-xs"> core reps</span>
                 </span>
               )}
             </div>
@@ -272,13 +272,13 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
 
         {/* Total Volume Stats */}
         {(total_volume_stats.tonnage > 0 || total_volume_stats.est_calories > 0) && (
-          <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-5 border border-indigo-100">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-50 rounded-xl p-5 border border-blue-100">
             <h4 className="text-sm font-semibold text-gray-700 mb-3">Total Volume Stats</h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {total_volume_stats.tonnage > 0 && (
                 <div className="bg-white rounded-lg p-3 text-center shadow-sm">
                   <p className="text-xs text-gray-500 mb-1">Tonnage</p>
-                  <p className="text-lg font-bold text-indigo-600">{total_volume_stats.tonnage.toLocaleString()}</p>
+                  <p className="text-lg font-bold text-blue-600">{total_volume_stats.tonnage.toLocaleString()}</p>
                   <p className="text-xs text-gray-400">lbs</p>
                 </div>
               )}
@@ -318,7 +318,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
 
         {/* Edit Program CTA */}
         {client?.access_code && (
-          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl border border-purple-200 p-6 flex flex-col items-center justify-center gap-3 lg:col-span-2">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-50 rounded-xl border border-blue-200 p-6 flex flex-col items-center justify-center gap-3 lg:col-span-2">
             <p className="text-gray-600 text-sm font-medium text-center">
               Need to adjust this client's program mid-cycle?
             </p>
@@ -331,7 +331,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                 const url = `${base}/?accessCode=${encodeURIComponent(client.access_code)}&email=${encodeURIComponent(client.user_email)}&mode=override`;
                 window.open(url, '_blank');
               }}
-              className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white font-semibold hover:opacity-90 transition-opacity"
+              className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white font-semibold hover:opacity-90 transition-opacity"
             >
               Open in Workout Builder
             </button>
@@ -371,7 +371,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <div className="text-xs font-semibold text-purple-600">
+                    <div className="text-xs font-semibold text-blue-600">
                       {p.workout_count || 0} logs
                     </div>
                     <div className="text-[10px] text-gray-400">
@@ -412,7 +412,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                       type="number"
                       value={maxes.bench}
                       onChange={(e) => setMaxes({ ...maxes, bench: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="0"
                     />
                   </div>
@@ -422,7 +422,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                       type="number"
                       value={maxes.squat}
                       onChange={(e) => setMaxes({ ...maxes, squat: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="0"
                     />
                   </div>
@@ -432,7 +432,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                       type="number"
                       value={maxes.deadlift}
                       onChange={(e) => setMaxes({ ...maxes, deadlift: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="0"
                     />
                   </div>
@@ -442,7 +442,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                       type="number"
                       value={maxes.clean}
                       onChange={(e) => setMaxes({ ...maxes, clean: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="0"
                     />
                   </div>
@@ -455,7 +455,7 @@ export default function ClientDetails({ client, details, loading, onClose, onUpd
                       handleSaveMaxes();
                     }}
                     disabled={saving}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
                   >
                     {saving ? 'Saving...' : 'Save Maxes'}
                   </button>
@@ -486,7 +486,7 @@ function TrendChip({ label, delta }) {
     : delta < 0   ? '▼'
     : '—';
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-purple-100 text-xs">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-blue-100 text-xs">
       <span className="font-semibold text-gray-700">{label}</span>
       {arrow && (
         <span className={`font-bold ${tone}`}>

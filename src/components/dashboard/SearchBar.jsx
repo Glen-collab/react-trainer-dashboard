@@ -9,7 +9,7 @@ export default function SearchBar({ searchTerm, onSearchChange, sortBy, onSortCh
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search clients..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white text-gray-900"
+          className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
         />
       </div>
 
@@ -18,7 +18,7 @@ export default function SearchBar({ searchTerm, onSearchChange, sortBy, onSortCh
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
-          className="flex-1 md:flex-none md:w-48 px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white text-gray-900"
+          className="flex-1 md:flex-none md:w-48 px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
         >
           <option value="recent">Most Recent</option>
           <option value="name">Name (A-Z)</option>
@@ -28,7 +28,7 @@ export default function SearchBar({ searchTerm, onSearchChange, sortBy, onSortCh
         <button
           type="button"
           onClick={() => onRefresh && onRefresh()}
-          className="w-11 h-11 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
+          className="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
           title="Refresh"
         >
           🔄

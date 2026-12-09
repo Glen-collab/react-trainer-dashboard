@@ -527,8 +527,8 @@ export default function AISummary({ client, details }) {
           disabled={busy}
           className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
             period === 'monthly'
-              ? 'bg-gradient-to-r from-purple-500 to-indigo-600 text-white'
-              : 'bg-white border border-purple-300 text-purple-700 hover:bg-purple-50'
+              ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white'
+              : 'bg-white border border-blue-300 text-blue-700 hover:bg-blue-50'
           } ${busy ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
           {busy && period === 'monthly' ? 'Writing…' : '📊 Monthly Report'}
@@ -564,7 +564,7 @@ export default function AISummary({ client, details }) {
               <button
                 onClick={emailToClient}
                 disabled={!client?.user_email}
-                className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#1d6fe8] to-[#0b3d91] text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 📧 Email to {firstName}
               </button>

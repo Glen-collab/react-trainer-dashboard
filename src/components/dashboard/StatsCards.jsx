@@ -1,6 +1,6 @@
 export default function StatsCards({ stats }) {
   const cards = [
-    { label: 'Active Clients', value: stats.active_clients, icon: '👥', gradient: 'from-purple-500 to-indigo-600' },
+    { label: 'Active Clients', value: stats.active_clients, icon: '👥', gradient: 'from-blue-500 to-blue-600' },
     { label: 'Workouts This Week', value: stats.workouts_this_week, icon: '📅', gradient: 'from-blue-500 to-cyan-500' },
     { label: 'Total Workouts', value: stats.total_workouts, icon: '🏋️', gradient: 'from-green-500 to-emerald-600' },
     { label: 'Avg Completion', value: `${stats.avg_completion}%`, icon: '📊', gradient: 'from-orange-500 to-amber-500' },
